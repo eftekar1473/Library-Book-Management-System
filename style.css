@@ -1,0 +1,194 @@
+:root {
+  --text: #1f2937;
+  --primary: #2563eb;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --border: #d1d5db;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+h1,
+h2 {
+  margin: 0 0 15px;
+}
+
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px; 
+}
+
+.form-group {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.error-message {
+  min-height: 18px;
+  font-size: 0.92rem;
+  color: var(--danger);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-weight: 600;
+  color: #fff;
+}
+
+button#submitBtn {
+  background: var(--primary);
+}
+
+button.secondary {
+  background: #4b5563;
+  margin-left: 12px;
+}
+
+button.hidden {
+  display: none;
+}
+
+.form-message {
+  margin-top: 12px;
+  min-height: 22px;
+  font-weight: 600;
+}
+
+.table-section {
+  margin-top: 28px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+thead {
+  background: #eef2ff;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+a.action-btn,
+button.record-action {
+  color: #fff;
+  background: var(--primary);
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+button.record-action.delete {
+  background: var(--danger);
+  margin-left: 8px;
+}
+
+@media (max-width: 760px) {
+  .container {
+    padding: 18px;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  tr {
+    margin-bottom: 18px;
+  }
+
+  td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  td::before {
+    position: absolute;
+    left: 16px;
+    width: 45%;
+    padding-right: 10px;
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  td:nth-of-type(1)::before { content: "Title"; }
+  td:nth-of-type(2)::before { content: "Author"; }
+  td:nth-of-type(3)::before { content: "ISBN"; }
+  td:nth-of-type(4)::before { content: "Price"; }
+  td:nth-of-type(5)::before { content: "Category"; }
+  td:nth-of-type(6)::before { content: "Year"; }
+  td:nth-of-type(7)::before { content: "Actions"; }
+}
